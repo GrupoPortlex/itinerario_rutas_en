@@ -1,0 +1,3815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Route Itinerary - ESMAS-ES+</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .intro-section {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .intro-section p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Botones desplegables */
+        .help-section {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .help-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .help-button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .help-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        .help-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .help-content.active {
+            display: block;
+        }
+
+        .help-content h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        /* Navegación por mundos */
+        .world-buttons-container {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .world-buttons-container h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .world-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .world-button {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .world-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .world-button-all {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+        
+        .search-section {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .search-container {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            padding: 12px 20px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .category-dropdown {
+            padding: 12px 15px;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            min-width: 200px;
+        }
+        
+        .category-dropdown:focus {
+            outline: none;
+            border-color: #229954;
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+        }
+        
+        .search-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: linear-gradient(135deg, #d35400, #c0392b);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .search-stats {
+            color: #7f8c8d;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .mundo-section {
+            background: white;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .mundo-section.hidden {
+            display: none;
+        }
+        
+        .mundo-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .route-item {
+            background: #f8f9fa;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        
+        .route-item:hover {
+            background: #e8f4f8;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        .route-item.hidden {
+            display: none;
+        }
+        
+        .route-path {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .route-example {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-left: 20px;
+            padding: 8px 15px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .arrow {
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 0 8px;
+        }
+        
+        .category-level-1 { color: #2c3e50; }
+        .category-level-2 { color: #27ae60; }
+        .category-level-3 { color: #f39c12; }
+        .category-level-4 { color: #9b59b6; }
+        .category-level-5 { color: #e74c3c; }
+        .category-level-6 { color: #d35400; }
+        
+        @media (max-width: 768px) {
+            .search-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .category-dropdown {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                padding: 15px;
+            }
+            
+            .mundo-section {
+                padding: 15px;
+            }
+
+            .help-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .world-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 Route Itinerary - ESMAS-ES+</h1>
+    
+    <div class="intro-section">
+        <h2>Semantic classification system</h2>
+        <p>Explore the ontological routes organised by conceptual worlds</p>
+        <p>A comprehensive tool for navigating the lexicon</p>
+    </div>
+
+    <div class="help-section">
+        <div class="help-buttons">
+            <button class="help-button" onclick="toggleHelp('description')">
+                Description
+            </button>
+            <button class="help-button" onclick="toggleHelp('usage')">
+                How to use this tool?
+            </button>
+        </div>
+        
+        <div id="description-help" class="help-content">
+            <h3>Description</h3>
+            <p>Route Itinerary - ESMAS-ES+ is an interactive guide to a semantic classification system.
+            This resource organises ontological routes into different conceptual worlds, covering a wide variety of topics.
+            Each route is accompanied by numerous lexical examples to illustrate its meaning, making it a comprehensive tool for lexical exploration.</p>
+        </div>
+
+        <div id="usage-help" class="help-content">
+            <h3>How to use this tool?</h3>
+            <p>To explore the content of this itinerary, you can navigate through the different conceptual worlds, such as <strong>"Animate"</strong> or <strong>"Material"</strong>.
+            If you are looking for a specific route, you can use the search filter to find it easily.</p>
+            <p>Each route is presented with a hierarchical structure that helps you understand its classification.
+            When you select one, you will find a list of words belonging to that category, serving as illustrative examples.</p>
+        </div>
+    </div>
+
+    <div class="world-buttons-container" id="world-navigation">
+        <h3>Select an ontological world to explore</h3>
+        <div class="world-buttons-grid" id="world-buttons">
+            </div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-container">
+            <input 
+                type="text" class="search-box" id="searchInput" placeholder="Search for words in examples and routes...">
+            <select class="category-dropdown" id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="Animate">Animate</option>
+                <option value="Material">Material</option>
+                <option value="Intellectual">Intellectual</option>
+                <option value="Dynamic Situations">Dynamic Situations</option>
+                <option value="Static Situations">Static Situations</option>
+                <option value="Place">Place</option>
+                <option value="Units">Units</option>
+            </select>
+            <button class="search-btn">Search</button>
+        </div>
+   
+        <div class="search-stats" id="searchStats">
+            Select an ontological world to begin exploring
+        </div>
+    </div>
+
+
+    <div class="mundo-section" data-category="Animate">
+        <h2 class="mundo-title"><span class="category-level-1">Animate</span></h2>
+        
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Condition and relationship</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">children, father, person, people, individual, human being</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Condition and relationship</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Origin</span>
+            </div>
+            <div class="route-example">European, Chinese, American, African, Asian, Spanish</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Condition and relationship</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Family</span>
+            </div>
+            <div class="route-example">mother, grandmother, son, sister, cousin, uncle, nephew</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Condition and relationship</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Surnames</span>
+            </div>
+            <div class="route-example">Smith, Jones, Roberts, Thompson, Taylor, Wright</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Condition and relationship</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Proper name</span>
+            </div>
+            <div class="route-example">Alice, John, William, Mary, Anthony, Jane, Elizabeth</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Historical figure</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Proper name</span>
+            </div>
+            <div class="route-example">Cleopatra, Caesar, Galileo, Gandhi</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Historical figure</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Surnames</span>
+            </div>
+            <div class="route-example">Newton, Dickens, Shakespeare, Einstein, Da Vinci</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Title</span>
+            </div>
+            <div class="route-example">graduate, doctor, king, emperor, count, duke</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Negative</span>
+            </div>
+            <div class="route-example">sick person, enemy, criminal, thief, liar, traitor</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Positive</span>
+            </div>
+            <div class="route-example">friend, companion, hero, saint, benefactor, saviour</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Displacement</span>
+            </div>
+            <div class="route-example">emigrant, nomad, refugee, traveller, tourist, pilgrim</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Medicine</span>
+            </div>
+            <div class="route-example">patient, convalescent, sick person, injured person</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Education</span>
+            </div>
+            <div class="route-example">student, pupil, apprentice, intern</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human condition</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Inhabitant</span>
+            </div>
+            <div class="route-example">tenant, neighbour, resident, settler, citizen</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Agent or actor</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">protester, philanthropist, activist, volunteer, collaborator</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Agent or actor</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Positive act</span>
+            </div>
+            <div class="route-example">inventor, donor, saviour, benefactor, patron</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Agent or actor</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Negative act</span>
+            </div>
+            <div class="route-example">bandit, murderer, thief, fraudster, terrorist</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Activity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Position</span>
+            </div>
+            <div class="route-example">dean, mayor, president, director, minister, ambassador</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Activity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Profession</span>
+            </div>
+            <div class="route-example">plumber, electrician, carpenter, mechanic, gardener</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Activity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Profession</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Education</span>
+            </div>
+            <div class="route-example">teacher, lecturer, instructor</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Thought and belief</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Religious belief</span>
+            </div>
+            <div class="route-example">Catholicism, Taoism, Christianity, Buddhism, Islam, Judaism</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Thought and belief</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Political ideology</span>
+            </div>
+            <div class="route-example">socialist, centrist, liberal, conservative, progressive</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Leisure association</span>
+            </div>
+            <div class="route-example">club, fan group, group, society, brotherhood</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">Red Cross, UNESCO, Greenpeace, Amnesty International</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Political</span>
+            </div>
+            <div class="route-example">UN, European Union, NATO, European Parliament</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Educational</span>
+            </div>
+            <div class="route-example">University, school, institute, academy, college</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Military</span>
+            </div>
+            <div class="route-example">army, militias, navy, air force, civil guard</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Business</span>
+            </div>
+            <div class="route-example">publishing house, cannery, multinational, startup, corporation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Channel</span>
+            </div>
+            <div class="route-example">BBC, NBC, talkSPORT, Channel 4, Netflix</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Governmental</span>
+            </div>
+            <div class="route-example">parliament, government, ministry, town hall, regional council</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Medical</span>
+            </div>
+            <div class="route-example">hospital, clinic, health centre, sanatorium, surgery</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Virtual</span>
+            </div>
+            <div class="route-example">Facebook, Instagram, Twitter, LinkedIn, TikTok</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organisation</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Country</span>
+            </div>
+            <div class="route-example">Spain, Portugal, France, Italy, Germany, United Kingdom</div>
+        </div>
+
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Group or collective</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">team, quintet, band, orchestra, choir, ensemble</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Group or collective</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Military</span>
+            </div>
+            <div class="route-example">infantry, cavalry, artillery, commandos, paratroopers</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Organisations and groups</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Group or collective</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Group</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Meeting</span>
+            </div>
+            <div class="route-example">colloquium, forum, congress, seminar, symposium</div>
+        </div>
+
+        <!-- Fictional creatures -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                  <span class="category-level-2">Fictional Creatures</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">fairy, monster, goblin, ghost, vampire, zombie</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                    <span class="category-level-2">Fictional Creatures</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Name</span>
+            </div>
+            <div class="route-example">Mickey Mouse, Aphrodite, Superman, Sherlock Holmes, Don Quixote</div>
+        </div>
+
+        <!-- Animal -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">dog, cat, animal, pet, beast, creature</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Mammal</span>
+            </div>
+            <div class="route-example">lioness, tiger, elephant, giraffe, horse, cow, pig</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Bird</span>
+            </div>
+            <div class="route-example">eagle, parrot, hen, duck, stork, seagull, canary</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Fish</span>
+            </div>
+            <div class="route-example">shark, sardine, tuna, salmon, cod, trout</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Reptile</span>
+            </div>
+            <div class="route-example">snake, crocodile, lizard, iguana, tortoise, salamander</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Insect</span>
+            </div>
+            <div class="route-example">fly, dragonfly, bee, butterfly, ant, beetle</div>
+        </div>
+
+        <!-- Plant -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Plant</span>
+            </div>
+            <div class="route-example">flower, tree, plant, vegetable, herb, moss</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Tree</span>
+            </div>
+            <div class="route-example">eucalyptus, pine, oak, olive tree, cherry tree, chestnut tree, palm tree</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Flower</span>
+            </div>
+            <div class="route-example">rose, daisy, carnation, tulip, sunflower, orchid</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Fruit</span>
+            </div>
+            <div class="route-example">orange, banana, apple, pear, grape, peach, strawberry</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Vegetable</span>
+            </div>
+            <div class="route-example">onion, carrot, lettuce, tomato, potato, pepper</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Plant</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Spices and condiments</span>
+            </div>
+            <div class="route-example">cinnamon, pepper, oregano, thyme, basil, parsley</div>
+        </div>
+
+        <!-- Body parts or living being -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">neck, feet, hand, arm, leg, body</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">External</span>
+            </div>
+            <div class="route-example">head, back, face, eyes, nose, mouth, ear</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Covering</span>
+            </div>
+            <div class="route-example">skin, body hair, hair, nails, eyelashes, eyebrows</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Internal (muscles and bones)</span>
+            </div>
+            <div class="route-example">fibula, glutes, femur, tibia, skull, ribs</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Human</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organs</span>
+            </div>
+            <div class="route-example">ovaries, liver, heart, lungs, kidneys, brain</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">paw, claws, tail, snout, feathers, scales</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Animal</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Internal (muscles and bones)</span>
+            </div>
+            <div class="route-example">keel, coracoid, sternum, vertebrae, cartilage</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Animate</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Body parts or living being</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Plant</span>
+            </div>
+            <div class="route-example">stem, trunk, root, leaf, branch, bark, fruit</div>
+        </div>
+        </div>
+ 
+
+
+
+
+<!-- MATERIAL -->
+    <div class="mundo-section" data-category="Material">
+        <h2 class="mundo-title"><span class="category-level-1">Material</span></h2>
+        
+ 
+        <!-- Product categories -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">cigarette, horn, object, thing, article, element</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Wood</span>
+            </div>
+            <div class="route-example">ebony, oak, pine, cedar, mahogany, beech, bamboo</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Minerals and metals</span>
+            </div>
+            <div class="route-example">ruby, aluminium, gold, silver, iron, copper, diamond</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organic</span>
+            </div>
+            <div class="route-example">cork, linen, cotton, silk, wool, leather, bone</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ornamental stones</span>
+            </div>
+            <div class="route-example">marble, quartz, granite, slate, jasper, onyx</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Artificial</span>
+            </div>
+            <div class="route-example">plastic, glass, fibreglass, resin, polymer</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ceramic</span>
+            </div>
+            <div class="route-example">porcelain, clay, earthenware, stoneware, faience, ceramics</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Furniture</span>
+            </div>
+            <div class="route-example">curtain, wardrobe, table, chair, sofa, bed, bookshelf</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Personal care (cosmetics)</span>
+            </div>
+            <div class="route-example">lipstick, nail polish, cream, perfume, shampoo, make-up</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ornamentation (jewellery)</span>
+            </div>
+            <div class="route-example">ring, earrings, necklace, bracelet, watch, brooch</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Medicine</span>
+            </div>
+            <div class="route-example">tablet, pill, syrup, capsule, vaccine, antibiotic</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Musical</span>
+            </div>
+            <div class="route-example">piano, guitar, violin, drums, flute, trumpet</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Kitchen appliance</span>
+            </div>
+            <div class="route-example">frying pan, pot, microwave, oven, fridge, blender</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Monetary</span>
+            </div>
+            <div class="route-example">banknote, money, coin, cheque, card, cash</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Technology</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">camera, drone, robot, sensor, circuit, processor</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Technology</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Device</span>
+            </div>
+            <div class="route-example">computer, smartphone, tablet, laptop, smartwatch</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Product categories</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Surface (part)</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Part</span>
+            </div>
+            <div class="route-example">base, edge, surface, side, end, tip</div>
+        </div>
+
+        <!-- Gastronomy and intake -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">dessert, starter, dish, menu, food, nourishment</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Meal</span>
+            </div>
+            <div class="route-example">banquet, feast, dinner, breakfast, lunch, afternoon snack</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Flour products and desserts</span>
+            </div>
+            <div class="route-example">cake, pastry, tart, biscuit, bread, sponge cake</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Animal</span>
+            </div>
+            <div class="route-example">barbecue, roast, meat, fillet, steak, ham</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Mammal</span>
+            </div>
+            <div class="route-example">pork, veal, lamb, goat, rabbit, venison</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Bird</span>
+            </div>
+            <div class="route-example">chicken, turkey, duck, goose, quail, pheasant</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Aquatic</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">salmon, octopus, seafood, fish, tuna, hake</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Aquatic</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Fish</span>
+            </div>
+            <div class="route-example">trout, sushi, cod, sardine, sea bream, sea bass</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Aquatic</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Shellfish</span>
+            </div>
+            <div class="route-example">lobster, crayfish, prawns, mussels, clams, rock lobster</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Plant and condiment</span>
+            </div>
+            <div class="route-example">basil, pepper, rosemary, garlic, onion, paprika</div>
+        </div>
+
+        <!-- Construction and urban planning -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Part</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Material</span>
+            </div>
+            <div class="route-example">tile, roof tile, brick, cement, plaster, wood</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Part</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">General</span>
+            </div>
+            <div class="route-example">window, railing, door, staircase, balcony, chimney</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Room</span>
+            </div>
+            <div class="route-example">rooftop terrace, attic, basement, kitchen, bedroom, living room</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">General</span>
+            </div>
+            <div class="route-example">cathedral, skyscraper, monument, building, structure</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Medicine</span>
+            </div>
+            <div class="route-example">hospital, sanatorium, clinic, surgery, health centre</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Jurisprudence</span>
+            </div>
+            <div class="route-example">prison, criminal court room, tribunal, court</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Business</span>
+            </div>
+            <div class="route-example">newspaper, publishing house, office, company</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Residence</span>
+            </div>
+            <div class="route-example">house, skyscraper, housing, home, residence</div>
+        </div>
+
+
+ 
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Education</span>
+            </div>
+            <div class="route-example">school, institute, primary school, faculty</div>
+        </div>
+
+
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Building</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-6">Displacement</span>
+            </div>
+            <div class="route-example">hostel, inn, hotel, guesthouse, boarding house</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Road</span>
+            </div>
+            <div class="route-example">road, street, avenue, square, motorway, path</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Canal</span>
+            </div>
+            <div class="route-example">canal, aqueduct, tunnel, conduit, sewer</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Bridge</span>
+            </div>
+            <div class="route-example">bridge, footbridge, viaduct, drawbridge</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Construction and urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Furniture</span>
+            </div>
+            <div class="route-example">litter bin, street lamp, bench, traffic light, fountain</div>
+        </div>
+
+        <!-- Clothing -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Clothing</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Footwear</span>
+            </div>
+            <div class="route-example">shoes, boots, trainers, sandals, flip-flops</div>
+        </div>
+    
+       <!-- Object - Product categories -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Clothing</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Clothes</span>
+            </div>
+            <div class="route-example">skirt, kimono, shirt, trousers, dress, jacket</div>
+        </div>
+
+        <!-- Locomotion -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">tank, plane, vehicle, transport, machine, engine</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Land</span>
+            </div>
+            <div class="route-example">motorbike, lorry, car, bus, train, bicycle</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Aquatic</span>
+            </div>
+            <div class="route-example">submarine, rowing boat, ship, yacht, motorboat, sailing boat</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Air</span>
+            </div>
+            <div class="route-example">fighter jets, bombers, helicopter, balloon, paraglider, light aircraft</div>
+        </div>
+
+        <!-- Communication -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">letter, poster, message, signal, sign, banner</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">volume, draft, manuscript, text, writing, document</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Text type</span>
+            </div>
+            <div class="route-example">pamphlet, instruction manual, leaflet, guide</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Published</span>
+            </div>
+            <div class="route-example">book, newspaper, magazine, article, essay, novel</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Part</span>
+            </div>
+            <div class="route-example">introduction, preamble, conclusion, chapter, paragraph</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Document</span>
+            </div>
+            <div class="route-example">certificate, passport, diploma, minutes, contract</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Agreement</span>
+            </div>
+            <div class="route-example">contract, agreement, pact, deal, commitment</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Audiovisual</span>
+            </div>
+            <div class="route-example">USB drive, tablet, hard drive, CD, DVD</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Object</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Digital</span>
+            </div>
+            <div class="route-example">eBook, web page, blog, application, software, platform</div>
+        </div>
+
+        <!-- Substance -->
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">sweat, tear, saliva, blood, mucus, urine</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Fuel</span>
+            </div>
+            <div class="route-example">petrol, diesel, kerosene, gas, ethanol, biodiesel</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Medicine</span>
+            </div>
+            <div class="route-example">syrup, drops, ointment, cream, salve</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Excrement</span>
+            </div>
+            <div class="route-example">poo, wee, excrement, faeces, urine</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Secretion</span>
+            </div>
+            <div class="route-example">sweat, pus, saliva, mucus, secretion</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gas</span>
+            </div>
+            <div class="route-example">carbon dioxide, argon, oxygen, nitrogen, methane, helium</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Liquid (non-consumable)</span>
+            </div>
+            <div class="route-example">bleach, detergent, solvent, acid, fuel</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Consumable liquid</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">General</span>
+            </div>
+            <div class="route-example">water, vinegar, oil, milk, juice, wine</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Consumable liquid</span>
+                <span class="arrow">→</span>
+                <span class="category-level-5">Drinkable</span>
+            </div>
+            <div class="route-example">water, beer, coffee, tea, soft drink, milkshake</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Material</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Substance</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Gastronomy and intake</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Sauce or condiment</span>
+            </div>
+            <div class="route-example">ketchup, mustard, mayonnaise, sauce, dressing</div>
+      
+  </div>
+</div>
+
+
+
+
+
+    <!-- INTELLECTUAL -->
+    <div class="mundo-section" data-category="Intellectual">
+        <h2 class="mundo-title"><span class="category-level-1">Intellectual</span></h2>
+  
+        
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">General</span>
+            </div>
+            <div class="route-example">idea, concept, knowledge, thought, notion, theory</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">topic, subject, matter, theme, question, point</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">text, account, narration, story, tale, novel</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Published</span>
+            </div>
+            <div class="route-example">volume, edition, book, magazine, newspaper, article</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Audiovisual</span>
+            </div>
+            <div class="route-example">podcast, short film, documentary, film, series</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Digital</span>
+            </div>
+            <div class="route-example">tweet, blog, post, email, message, chat</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Part</span>
+            </div>
+            <div class="route-example">introduction, preamble, conclusion, chapter, paragraph</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Text</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Document</span>
+            </div>
+            <div class="route-example">minutes, statutes, regulations, rules, protocol</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Content</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Meaning</span>
+            </div>
+            <div class="route-example">meaning, sense, interpretation, concept, definition</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Language</span>
+            </div>
+            <div class="route-example">Galician, German, Spanish, English, French, Italian</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Statement (declaration and expression)</span>
+            </div>
+            <div class="route-example">declaration, expression, statement, question, exclamation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Agreement</span>
+            </div>
+            <div class="route-example">agreement, contract, deal, pact, commitment</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Communication</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Offer</span>
+            </div>
+            <div class="route-example">offer, proposal, suggestion, invitation, request</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Belief (religious)</span>
+            </div>
+            <div class="route-example">Christianity, Islam, Hinduism, Buddhism, Judaism</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Ideology</span>
+            </div>
+            <div class="route-example">communism, neoliberalism, socialism, capitalism, anarchism</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Field of knowledge</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">ethics, traditional medicine, knowledge, discipline</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Field of knowledge</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Natural sciences</span>
+            </div>
+            <div class="route-example">biology, physics, chemistry, geology, astronomy</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Field of knowledge</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Social sciences</span>
+            </div>
+            <div class="route-example">sociology, anthropology, economics, history, psychology</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Field of knowledge</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Computer sciences</span>
+            </div>
+            <div class="route-example">artificial intelligence, machine learning, programming, cybersecurity</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Subject matter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Field of knowledge</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Humanities and philosophy</span>
+            </div>
+            <div class="route-example">philosophy, philology, literature, linguistics, art</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Order systems (economic)</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Taxes and fees</span>
+            </div>
+            <div class="route-example">corporate tax, VAT, income tax, contribution, fee</div>
+        </div>
+    </div>
+
+
+    </div>
+
+    <!-- DYNAMIC SITUATIONS -->
+    <div class="mundo-section" data-category="Dynamic Situations">
+        <h2 class="mundo-title"><span class="category-level-1">Dynamic Situations</span></h2>
+
+        
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">General</span>
+            </div>
+            <div class="route-example">tide, light, process, change, transformation, evolution</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">robbery, desire, action, decision, choice, will</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Medical</span>
+            </div>
+            <div class="route-example">operation, transplant, surgery, treatment, therapy</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Violence</span>
+            </div>
+            <div class="route-example">gunfire, attack, war, battle, conflict, aggression</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Training</span>
+            </div>
+            <div class="route-example">research, training, education, teaching, learning</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Leisure</span>
+            </div>
+            <div class="route-example">excursion, honeymoon, holiday, walk, recreation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Work</span>
+            </div>
+            <div class="route-example">remote work, business</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Human volitional or intentional</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Cognitive or intellectual</span>
+            </div>
+            <div class="route-example">reflection, reasoning, analysis, meditation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Change</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Motor skills</span>
+            </div>
+            <div class="route-example">blow, slip, fall, jump, movement</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">earthquake, erosion, avalanche, landslide, subsidence</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Biological</span>
+            </div>
+            <div class="route-example">symbiosis, respiration, digestion, circulation, photosynthesis</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Chemical</span>
+            </div>
+            <div class="route-example">burn, chemical digestion, reaction, oxidation, fermentation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Combustion</span>
+            </div>
+            <div class="route-example">fire, eruption, combustion, ignition, deflagration</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Meteorological</span>
+            </div>
+            <div class="route-example">rain, lightning, wind, storm, hurricane, tornado</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Pathological</span>
+            </div>
+            <div class="route-example">heart attack, attack, crisis</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Natural</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Flowering</span>
+            </div>
+            <div class="route-example">leaf fall, flowering, germination, growth, wilting</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">event, occurrence, happening, fact, incident</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Origin</span>
+            </div>
+            <div class="route-example">cause, motive, reason</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Result</span>
+            </div>
+            <div class="route-example">climate crisis, outcome, consequence, effect</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Setback</span>
+            </div>
+            <div class="route-example">accident, delay, mishap, unforeseen event, setback</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Encounter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Meeting</span>
+            </div>
+            <div class="route-example">conference, congress, seminar, symposium, meeting</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Encounter</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ceremony</span>
+            </div>
+            <div class="route-example">wedding, baptism, graduation, funeral, inauguration</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Events</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Effective</span>
+            </div>
+            <div class="route-example">birth, death, beginning, end, start</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">migration, export, activity, action, process</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Change</span>
+            </div>
+            <div class="route-example">modernisation, development, transformation, evolution, improvement</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Economic</span>
+            </div>
+            <div class="route-example">acquisition, dismissal, trade, sale, purchase, investment</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Intentional</span>
+            </div>
+            <div class="route-example">research, ban, planning, organisation, management</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Educational</span>
+            </div>
+            <div class="route-example">exam, assessment, study, research</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Sport</span>
+            </div>
+            <div class="route-example">basketball, football, tennis, swimming, athletics</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Social</span>
+            </div>
+            <div class="route-example">climate activism, crowdfunding, demonstration, protest</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Dynamic Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Activities and actions</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Business</span>
+            </div>
+            <div class="route-example">livestock farming, tourism, trade, industry, agriculture</div>
+        </div>
+    </div>
+
+    <!-- STATIC SITUATIONS -->
+    <div class="mundo-section" data-category="Static Situations">
+        <h2 class="mundo-title"><span class="category-level-1">Static Situations</span></h2>
+ 
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">colour, width, shape, size, weight, texture</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Identity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Gender</span>
+            </div>
+            <div class="route-example">non-binary, transgender, gender fluid</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Identity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Sexual orientation</span>
+            </div>
+            <div class="route-example">heterosexual, homosexual, bisexual, asexual, pansexual</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Identity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Functional diversity</span>
+            </div>
+            <div class="route-example">blind person, person with reduced mobility, neurodivergent</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Sensory attributes</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Smell</span>
+            </div>
+            <div class="route-example">aroma, smell, fragrance, perfume, stench, stink</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Sensory attributes</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Taste</span>
+            </div>
+            <div class="route-example">flavour, salty, bitter, sour, spicy</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Plant</span>
+            </div>
+            <div class="route-example">floral, citrus, aromatic, vegetal, herbal</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Purpose</span>
+            </div>
+            <div class="route-example">goal, aim, purpose, end, intention</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">intelligence, creativity, wisdom, memory, logic</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Intellectual</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Content</span>
+            </div>
+            <div class="route-example">conceptualisation, abstraction, comprehension, analysis</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Magnitude</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">width, length, extension</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">salary, fees, quantity, sum, total</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Relational</span>
+            </div>
+            <div class="route-example">frequency, proportion, percentage, ratio, index</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Temperature</span>
+            </div>
+            <div class="route-example">heat, cold</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">red, tile red, blue, green, yellow, black</div>
+        </div>
+ <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Fruit</span>
+            </div>
+            <div class="route-example">lemon, cherry, orange, apple, grape</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Wood</span>
+            </div>
+            <div class="route-example">mahogany, chestnut, oak, pine, cherry</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Minerals and metals</span>
+            </div>
+            <div class="route-example">copper, silver, gold, bronze, iron</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Organic</span>
+            </div>
+            <div class="route-example">leather, ivory, bone, wool, cotton</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ornamental stones</span>
+            </div>
+            <div class="route-example">marble, emerald, ruby, sapphire, diamond</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Artificial</span>
+            </div>
+            <div class="route-example">crystal, PVC, plastic, glass, resin</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Ceramic</span>
+            </div>
+            <div class="route-example">terracotta, clay, porcelain, earthenware, stoneware</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Colour</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Líquido</span>
+            </div>
+            <div class="route-example">coffee, wine, milk, water, oil</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Subjective evaluation</span>
+            </div>
+            <div class="route-example">problem, luck, benefit, advantage, disadvantage</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Normative</span>
+            </div>
+            <div class="route-example">unconstitutionality, enforceability, legality, legitimacy</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Attributes or Qualities</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Cognitive or intellectual positioning</span>
+            </div>
+            <div class="route-example">point of view, perspective, opinion, approach, stance</div>
+        </div>
+
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Emotional state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">feeling, emotion, mood, humour, sensation</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Emotional state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Positivo</span>
+            </div>
+            <div class="route-example">enthusiasm, joy, happiness, optimism, hope</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Emotional state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Negativo</span>
+            </div>
+            <div class="route-example">sadness, melancholy, fear, anxiety, anger</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Physical state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">pain, hunger, dizziness, vitality</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Physical state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Positivo</span>
+            </div>
+            <div class="route-example">agility, flexibility, strength, endurance, vigour</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Static Situations</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Physical state</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Negativo</span>
+            </div>
+            <div class="route-example">tiredness, illness, weakness, pain, discomfort</div>
+        </div>
+    </div>
+
+
+<!-- PLACE -->
+    <div class="mundo-section" data-category="Place">
+        <h2 class="mundo-title"><span class="category-level-1">Place</span></h2>
+
+        
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">General</span>
+            </div>
+            <div class="route-example">beach, forest, place, site, space, location</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Landscape</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">desert, mountain, valley, plain, hill, plateau</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Landscape</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Proper name</span>
+            </div>
+            <div class="route-example">Everest, Moncayo, Pyrenees, Alps, Himalayas, Andes</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Landscape</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Aquatic</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+             </div>
+            <div class="route-example">sea, river, lake, ocean, bay, gulf</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+  <span class="category-level-2">Landscape</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Aquatic</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Proper name</span>
+            </div>
+            <div class="route-example">Mediterranean, Nile, Amazon, Atlantic, Pacific, Thames</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">airport, park, stadium, theatre, museum, library</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Room</span>
+            </div>
+            <div class="route-example">bedroom, kitchen, living room, bathroom, study, basement</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Part</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Material</span>
+            </div>
+            <div class="route-example">floor tile, roof tile</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Part</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">window, roof</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">General</span>
+            </div>
+            <div class="route-example">cathedral, airport, stadium, temple</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Medicine</span>
+            </div>
+            <div class="route-example">hospital, clinic, health centre, sanatorium, surgery</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Jurisprudence</span>
+            </div>
+            <div class="route-example">court, prison</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Business</span>
+            </div>
+            <div class="route-example">shop, publishing house, company</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Residence</span>
+            </div>
+            <div class="route-example">housing, house, terraced house</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Education</span>
+            </div>
+            <div class="route-example">school, faculty, institute, college</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Types of constructions and parts</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Type</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Displacement</span>
+            </div>
+            <div class="route-example">hotel, hostel, guesthouse</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">capital, village, city, town, municipality, locality</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Road</span>
+            </div>
+            <div class="route-example">road, street</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Bridge</span>
+            </div>
+            <div class="route-example">footbridge, drawbridge</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Urban planning</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Canal</span>
+            </div>
+            <div class="route-example">tunnel, canal</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">City (proper name)</span>
+            </div>
+            <div class="route-example">Rome, New York, Paris, London, Barcelona, Lagos</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Country (proper name)</span>
+            </div>
+            <div class="route-example">Canada, Chile, Spain, Kenya, Australia, France</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Settlement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Continent (proper name)</span>
+            </div>
+            <div class="route-example">Africa, Europe, Asia</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Territory</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">hamlet, state, region, province, district, territory</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Territory</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Island</span>
+            </div>
+            <div class="route-example">Cíes, Azores</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Territory</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Area</span>
+            </div>
+            <div class="route-example">zone, field</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Territory</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Part</span>
+            </div>
+            <div class="route-example">centre, front</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Territory</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Proper name</span>
+            </div>
+            <div class="route-example">Brittany, Tuscany</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">tank, plane, vehicle</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Land</span>
+            </div>
+            <div class="route-example">motorbike, lorry</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Aquatic</span>
+            </div>
+            <div class="route-example">submarine, vessel, rowing boat</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Locomotion</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Air</span>
+            </div>
+            <div class="route-example">bomber, fighter jets, light aircraft</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Virtual spaces</span>
+<span class="arrow">→</span>
+<span class="category-level-3">Infrastructure</span>
+            </div>
+            <div class="route-example">web server, educational platform, cloud, network, database, website</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Place</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Cardinal point</span>
+            </div>
+            <div class="route-example">North, South</div>
+        </div>
+    </div>
+
+    <!-- UNITS -->
+    <div class="mundo-section" data-category="Unit">
+        <h2 class="mundo-title"><span class="category-level-1">Units</span></h2>
+      
+        
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">General</span>
+            </div>
+            <div class="route-example">euro, terabyte, unit, measure, quantity, magnitude</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">days, weeks, months, years, centuries, millennia</div>
+        </div>
+
+     <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Period</span>
+            </div>
+            <div class="route-example">Pleistocene</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Week</span>
+            </div>
+            <div class="route-example">Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday</div>
+        </div>
+
+     <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Day</span>
+            </div>
+            <div class="route-example">morning, afternoon, night</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Months</span>
+            </div>
+            <div class="route-example">March, July, January, May, September, December</div>
+        </div>
+
+     <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Season</span>
+            </div>
+            <div class="route-example">spring, summer, autumn</div>
+        </div>
+
+<div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Time</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Years</span>
+            </div>
+            <div class="route-example">the 80s, the 90s</div>
+
+
+
+        </div>
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">General</span>
+            </div>
+            <div class="route-example">heap, tonne, dozen, pair, ten, hundred</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Number</span>
+            </div>
+            <div class="route-example">two, four, ten, twenty, a hundred, a thousand</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Percentage</span>
+            </div>
+            <div class="route-example">20%, 90%, 50%, 25%, 75%, 100%</div>
+        </div>
+
+     <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Relational</span>
+            </div>
+            <div class="route-example">half, remainder</div>
+        </div>
+
+
+     <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Quantity</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Numerical</span>
+            </div>
+            <div class="route-example">million, trillion, remainder</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Monetary</span>
+            </div>
+            <div class="route-example">euro, dollar, pound, yen, peso, franc</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Measurement</span>
+                <span class="arrow">→</span>
+                <span class="category-level-3">Space (linear)</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Object</span>
+            </div>
+            <div class="route-example">centimetres, millimetres</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Measurement</span>
+ 	 <span class="arrow">→</span>
+                     <span class="category-level-3">Space (linear)</span>
+                <span class="arrow">→</span>
+                <span class="category-level-4">Surface</span>
+            </div>
+            <div class="route-example">yards, kilometres</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Digital information</span>
+            </div>
+            <div class="route-example">Megabyte, Gigabyte, Terabyte, bit, byte, Kilobyte</div>
+        </div>
+
+        <div class="route-item">
+            <div class="route-path">
+                <span class="category-level-1">Unit</span>
+                <span class="arrow">→</span>
+                <span class="category-level-2">Power</span>
+            </div>
+            <div class="route-example">watt, kilowatt, megawatt, horsepower, joules</div>
+        </div>
+
+        </div>
+    </div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mundoSections = document.querySelectorAll('.mundo-section');
+            const worldButtonsContainer = document.getElementById('world-buttons');
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const searchStats = document.getElementById('searchStats');
+
+            // Function to toggle world visibility
+            function showWorld(category) {
+                mundoSections.forEach(section => {
+                    if (category === 'all' || section.dataset.category === category) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Shows all worlds and updates the filter
+            function showAllWorlds() {
+                showWorld('all');
+                document.querySelectorAll('.route-item').forEach(route => route.classList.remove('hidden'));
+                searchInput.value = '';
+                categoryFilter.value = '';
+                searchStats.textContent = 'Select an ontological world to begin exploring';
+            }
+
+            // Creates world buttons dynamically
+            function createWorldButtons() {
+                const mundos = Array.from(mundoSections).map(section => section.dataset.category);
+                
+                // Botón "All worlds"
+                const allButton = document.createElement('button');
+                allButton.textContent = 'All worlds';
+                allButton.className = 'world-button world-button-all';
+                allButton.addEventListener('click', showAllWorlds);
+                worldButtonsContainer.appendChild(allButton);
+
+                // Buttons for each world
+                mundos.forEach(mundo => {
+                    const button = document.createElement('button');
+                    button.textContent = mundo;
+                    button.className = 'world-button';
+                    button.addEventListener('click', () => {
+                        showWorld(mundo);
+                        document.querySelectorAll('.route-item').forEach(route => route.classList.remove('hidden'));
+                        searchInput.value = '';
+                        categoryFilter.value = mundo;
+                    });
+                    worldButtonsContainer.appendChild(button);
+                });
+            }
+
+            // Search filter logic
+            function filterItems() {
+                const query = searchInput.value.toLowerCase();
+                const selectedCategory = categoryFilter.value;
+                let foundItemsCount = 0;
+
+                mundoSections.forEach(section => {
+                    const sectionCategory = section.dataset.category;
+                    const routes = section.querySelectorAll('.route-item');
+                    let sectionHasVisibleItems = false;
+
+                    routes.forEach(route => {
+                        const routePath = route.querySelector('.route-path').textContent.toLowerCase();
+                        const routeExample = route.querySelector('.route-example').textContent.toLowerCase();
+                        const routeText = routePath + ' ' + routeExample;
+                        
+                        const isMatch = routeText.includes(query);
+                        const isCategoryMatch = selectedCategory === '' || sectionCategory === selectedCategory;
+
+                        if (isMatch && isCategoryMatch) {
+                            route.classList.remove('hidden');
+                            sectionHasVisibleItems = true;
+                            foundItemsCount++;
+                        } else {
+                            route.classList.add('hidden');
+                        }
+                    });
+
+                    if (selectedCategory === '') {
+                        if (sectionHasVisibleItems) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    } else {
+                        if (sectionCategory === selectedCategory) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    }
+                });
+
+                searchStats.textContent = `Found ${foundItemsCount} results.`;
+            }
+
+            // Event listeners
+            searchInput.addEventListener('input', filterItems);
+            categoryFilter.addEventListener('change', filterItems);
+            
+            // Function to show/hide help sections
+            window.toggleHelp = function(id) {
+                const element = document.getElementById(id + '-help');
+                element.classList.toggle('active');
+            }
+
+            createWorldButtons();
+            showWorld('all'); // Shows all worlds by default
+        });
+    </script>
+</body>
+</html>
